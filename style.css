@@ -1,0 +1,114 @@
+/* Reset */
+body, header, main, footer, h1, p, div, figure, figcaption, img, a {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+/* Skip link */
+.skip {
+    position: absolute;
+    left: -999px;
+    background: black;
+    color: white;
+    padding: 8px;
+}
+
+.skip:focus {
+    left: 10px;
+    top: 10px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    background: #333;
+    color: white;
+    padding: 20px;
+}
+
+/* Main */
+main {
+    padding: 20px;
+}
+
+main p {
+    margin-bottom: 15px;
+}
+
+/* Mobile FIRST */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+figure {
+    border: 2px solid #555;
+    background: white;
+    padding: 10px;
+    text-align: center;
+}
+
+img {
+    width: 100%;
+}
+
+/* Tablet */
+@media (min-width: 772px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    figure {
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .grid figure:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* Large */
+@media (min-width: 992px) {
+    figure {
+        border-radius: 0;
+    }
+
+    .grid figure:nth-child(3n) {
+        grid-column: span 2;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #121212;
+        color: #eee;
+    }
+
+    figure {
+        background: #333;
+        color: #f0e68c;
+        border-color: black;
+    }
+}
